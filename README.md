@@ -76,6 +76,10 @@ Nintendo Switch, Horizon OS and related trademarks belong to their respective ow
 
 No proprietary Nintendo firmware, encryption keys or copyrighted system assets are distributed with this project.
 
+## Acknowledgements
+
+Developed with assistance from **Claude by Anthropic**, supporting research, implementation, debugging, and development throughout HorizonHome.
+
 ## License
 
 License to be determined.
