@@ -1,84 +1,105 @@
 # HorizonHome
 
-A Switch-inspired Android launcher designed to bring the console-style HOME experience to Android.
+A Nintendo Switch-inspired Android launcher designed to bring a console-style HOME experience to Android.
 
 ## Features
 
-- Nintendo Switch-inspired HOME interface
-- Horizontal game library
-- Animated game selection
-- Android application integration
+- Switch-inspired HOME interface
+- Horizontal application library
+- Animated tile selection
+- Android application discovery and launching
 - Custom application names and icons
-- JSON-based game library
-- Gamepad and touchscreen navigation
-- Dark and light themes
+- Persistent application library
+- Touchscreen and gamepad navigation
+- Profile, Album, Controllers and Settings sections
+- Light and dark themes
 - Optional Eden Emulator integration research
 
-## Project Goals
+## Eden Emulator Integration
 
-HorizonHome aims to provide a console-like experience on Android, combining a customizable game library with a clean gaming-focused interface.
+HorizonHome explores the possibility of integrating Eden Emulator's real Nintendo Switch HOME environment.
 
-Future development aims to investigate integration with Eden's native emulation infrastructure to support launching the actual Horizon OS QLaunch environment.
+Research has identified several relevant parts of Eden's architecture:
 
-## Tech Stack
+| Component | Relevant source |
+|---|---|
+| Key management | `core/crypto/key_manager.cpp` |
+| Firmware management | `frontend_common/firmware_manager.cpp` |
+| Android JNI | `jni/native.cpp` |
+| System initialization | `System::Initialize()` |
+| QLaunch identification | `getAppletLaunchPath` |
+| Applet launching | `core/hle/service/am/applet_manager.cpp` |
+| Android rendering | `EmuWindow_Android` |
+| Existing QLaunch entry | `GamesFragment.launchQLaunch()` |
+
+### What HorizonHome takes from Eden
+
+The project uses Eden's open-source architecture as a technical reference for investigating real QLaunch integration.
+
+The research covers:
+
+- How Eden loads user-provided firmware and keys.
+- How the Horizon OS environment is initialized.
+- How QLaunch is identified through its program ID (`0x0100000000001000`).
+- How the emulator launches system applets.
+- How Android surfaces are connected to emulator rendering.
+- How Eden's Android frontend communicates with its native emulator core.
+
+**Important:** QLaunch is a Nintendo Switch system applet, not an Android application. It requires the emulator core and Horizon OS services to run. It cannot simply be copied into HorizonHome as a standalone launcher.
+
+The current integration direction is a hybrid approach: HorizonHome remains an independent Android launcher while optional Eden integration is investigated for accessing the real Switch HOME environment.
+
+No Nintendo firmware, prod.keys, QLaunch binaries, or proprietary system assets are distributed with this project.
+
+## Technology Stack
 
 - Kotlin
 - Jetpack Compose
 - Android SDK
 - Gradle
-- C++ / Android NDK (planned)
-- JSON
+- C++ / JNI research for potential emulator integration
 
-## Build
+## Building
 
-The project uses GitHub Actions to build Android debug APKs.
+HorizonHome is intended to be built using GitHub Actions.
 
-1. Open the Actions tab.
-2. Select Build Horizon Home.
-3. Run the workflow.
-4. Download the APK from the workflow artifacts.
+1. Fork or clone this repository.
+2. Open the **Actions** tab.
+3. Run the **Build Horizon Home** workflow.
+4. Download the `HorizonHome-debug` artifact.
 
-## Development Status
+The APK is expected at:
 
-| Component | Status |
+`app/build/outputs/apk/debug/app-debug.apk`
+
+## Project Status
+
+| Feature | Status |
 |---|---|
-| HOME interface | Initial implementation |
-| Game tile navigation | Initial implementation |
-| Bottom navigation dock | Initial implementation |
+| Switch-inspired HOME UI | Initial implementation |
+| Game library interface | Initial implementation |
+| Gamepad navigation | Initial implementation |
+| Bottom dock | Initial implementation |
 | Android app discovery | Planned |
-| Application launching | Planned |
-| JSON library | Planned |
-| Custom icon editor | Planned |
-| Eden QLaunch integration | Research stage |
+| Android app launching | Planned |
+| Custom icons and names | Planned |
+| Persistent library | Planned |
+| Eden integration | Research stage |
+| Real QLaunch support | Under investigation |
 
-**Note:** The current Phase 2 source has not yet been successfully compiled or tested.
-
-## Project Structure
-
-```text
-HorizonHome/
-├── app/
-├── gradle/
-├── .github/
-│   └── workflows/
-│       └── build.yml
-├── build.gradle.kts
-├── settings.gradle.kts
-├── gradlew
-└── README.md
-```
-
-## Disclaimer
-
-HorizonHome is an independent community project and is not affiliated with Nintendo or Eden Emulator.
-
-Nintendo Switch, Horizon OS and related trademarks belong to their respective owners.
-
-No proprietary Nintendo firmware, encryption keys or copyrighted system assets are distributed with this project.
+This project is under active development. Features are not considered complete until tested.
 
 ## Acknowledgements
 
 Developed with assistance from **Claude by Anthropic**, supporting research, implementation, debugging, and development throughout HorizonHome.
+
+## Disclaimer
+
+HorizonHome is an independent community project. It is not affiliated with, endorsed by, or associated with Nintendo or Eden Emulator.
+
+Nintendo and Switch are trademarks of Nintendo. All respective trademarks and copyrights belong to their owners.
+
+Users must provide their own legally obtained firmware and keys where required.
 
 ## License
 
