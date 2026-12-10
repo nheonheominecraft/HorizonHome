@@ -17,7 +17,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,40 +28,21 @@ jobs:
 
       - name: Install SDK packages
         run: |
-          sdkmanager "platforms;android-35"
-          sdkmanager "build-tools;35.0.0"
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          ./gradlew --no-daemon assembleDebug
 
-      - name: Rename APK
+      - name: Prepare APK
         run: |
           mkdir -p release
-          cp app/build/outputs/apk/release/*.apk release/HorizonHome-${GITHUB_REF_NAME}.apk
+          cp app/build/outputs/apk/debug/*.apk "release/HorizonHome-${GITHUB_REF_NAME}.apk"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           name: HorizonHome ${{ github.ref_name }}
           generate_release_notes: true
-          body: |
-            # HorizonHome ${{ github.ref_name }}
-
-            A new release of HorizonHome.
-
-            ## What's included
-            - Android APK
-            - Switch-inspired HOME launcher
-            - Current project features and improvements
-
-            ## Installation
-            Download the APK below and install it on your Android device.
-
-            ## Notes
-            This is an early development build. Some features may be incomplete.
           files: release/*.apk
