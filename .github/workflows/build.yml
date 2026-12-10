@@ -24,9 +24,11 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
 
-      - name: Install SDK packages
+      - name: Install required SDK packages
         run: |
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
@@ -40,7 +42,7 @@ jobs:
           mkdir -p release
           cp app/build/outputs/apk/debug/*.apk "release/HorizonHome-${GITHUB_REF_NAME}.apk"
 
-      - name: Publish GitHub Release
+      - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
           name: HorizonHome ${{ github.ref_name }}
